@@ -1,0 +1,51 @@
+export const steps = [
+  {
+    no: "01",
+    title: "Share your inspiration",
+    hindi: "विचार",
+    body: "Send a photo, a reel, a sketch or simply describe the feeling. Tell her the occasion, the date and what you love about the idea.",
+    note: "screenshots welcome!",
+  },
+  {
+    no: "02",
+    title: "Fabric conversation",
+    hindi: "कपड़ा",
+    body: "Bring your own fabric or saree, or decide together what will drape, hold and photograph best. Borders, linings and trims are planned here.",
+    note: "old sarees get a second life",
+  },
+  {
+    no: "03",
+    title: "Measurements",
+    hindi: "नाप",
+    body: "Measured in person, guided over video, or taken from a garment that already fits you well. Nothing is cut on a guess.",
+    note: "a well-fitting blouse works too",
+  },
+  {
+    no: "04",
+    title: "Design & draft",
+    hindi: "नक्शा",
+    body: "Necklines, back details, sleeve shapes and motif placement are finalised with you before the scissors move.",
+    note: "she will send you the plan",
+  },
+  {
+    no: "05",
+    title: "Cutting & stitching",
+    hindi: "सिलाई",
+    body: "Every panel is cut by her and stitched by her. Prints are matched at the seams, embroidery placed where it flatters.",
+    note: "one pair of hands, start to end",
+  },
+  {
+    no: "06",
+    title: "Finishing",
+    hindi: "सजावट",
+    body: "Piping, lace frames, hooks, doris and latkans are added by hand. Inside seams are finished as neatly as the outside.",
+    note: "the inside matters",
+  },
+  {
+    no: "07",
+    title: "Trial & delivery",
+    hindi: "सौंपना",
+    body: "A trial and any adjustments, then it is pressed, folded and handed over — or packed carefully and sent to you.",
+    note: "fit is promised, not hoped",
+  },
+] as const;
