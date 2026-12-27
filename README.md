@@ -1,58 +1,52 @@
-# Taanka — टाँका
+# Taanka by Shilpa
 
-Website for **Taanka**, the independent atelier of designer Shilpa (Instagram [@curatorshilpa](https://www.instagram.com/curatorshilpa/)). Every outfit is imagined, cut, stitched and finished by her.
-
-Built with Next.js 15 (App Router, static generation), React 19, Motion and Tailwind CSS v4.
-
-## Run
+Next.js site for Shilpa's designer clothing, in English (`/`) and Hindi (`/hi`).
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 npm run build && npm start
 ```
 
-## Configure
+Before going live, copy `.env.example` to `.env.local` (or set the variables on the host) and fill in `NEXT_PUBLIC_SITE_URL`. SEO links use it. Email and city are optional and stay hidden while empty.
 
-| Variable | Purpose |
+## Where things live
+
+| To change | Edit |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical domain used for SEO, sitemap and OG tags |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number with country code, e.g. `919876543210`. Without it, enquiries open WhatsApp's contact picker |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Shown on contact page and footer when set |
-| `NEXT_PUBLIC_CITY` | Studio city for the contact page and structured data |
-| `ENQUIRY_WEBHOOK_URL` | Optional. Every enquiry is also POSTed here as JSON (Google Apps Script, Zapier, Make, Slack, Formspree…) |
+| WhatsApp number, Instagram, brand name | `src/config/site.ts` |
+| Portfolio pieces | `src/content/designs.ts` |
+| Collections | `src/content/collections.ts` |
+| Process steps | `src/content/process.ts` |
+| Customer quotes | `src/content/testimonials.ts` |
+| WhatsApp message wording | `src/lib/whatsapp.ts` |
+| Blouse designer options | `src/lib/blouse.ts` |
+| 3D sewing machine | `src/lib/machine.ts` |
 
-Brand name, tagline, Instagram handle and hours live in `src/config/site.ts`.
+## Add a piece
 
-## Managing the portfolio
+1. Put a cut-out photo (transparent background, WebP, up to 1500px) in `src/assets/cut/`.
+2. Import it in `src/content/designs.ts` and copy an existing entry. Every text field takes `en` and `hi`.
+3. `world` is the background colour and `ink` is the text colour on it. `onRail: true` shows it on the homepage rail.
+4. Add a 1200x630 share image at `public/og/<slug>.jpg`.
+5. Set `aiStyled: true` on any AI-made picture so visitors see the label.
 
-1. Drop the photo into `src/assets/work/` (JPG, around 1600px on the long edge is plenty — Next.js generates AVIF/WebP and blur placeholders).
-2. Import it at the top of `src/content/designs.ts`.
-3. Add an entry to `designs` — name, meaning, categories, summary, story, details, palette and shots. Set `featured: true` to show it in the homepage lookbook.
+## WhatsApp
 
-Pages, collection counts, sitemap and structured data update automatically.
+Every button opens a chat with the message already written, in the language being viewed. The visitor still presses send. The site stores nothing on a server; the jhola is kept in the visitor's own browser.
 
-## Customer stories
+WhatsApp links cannot carry photos. On phones that support it, "Share with photos" passes them through the share sheet. Otherwise the visitor attaches them in the chat.
 
-`src/content/testimonials.ts` starts empty on purpose: only add real words from real customers. Visitors can send their story through the form on `/stories`; it arrives on WhatsApp with their permission line.
+For instant replies from Shilpa's side, use the free WhatsApp Business app: Settings, Business tools, Greeting message. Text to paste:
 
-## Structure
+> नमस्ते 🙏 टाँका में आपका स्वागत है। आपका संदेश मिल गया है। कपड़े की फ़ोटो, नाप और तारीख़ भेज दीजिए, मैं जल्द जवाब दूँगी। शिल्पा
 
+> Namaste 🙏 Welcome to Taanka. I've got your message. Please send your fabric photo, measurements and date, and I'll reply soon. Shilpa
+
+## Customer quotes
+
+Add only real quotes, with permission to publish:
+
+```ts
+{ name: "Name", piece: "Blouse", quote: "Their words" }
 ```
-src/
-  app/            routes: /, /portfolio, /portfolio/[slug], /collections, /collections/[slug],
-                  /custom, /process, /about, /stories, /contact, /api/enquiry,
-                  sitemap, robots, manifest, opengraph-image
-  components/     Header, Footer, Hero, Lookbook, CollectionIndex, PortfolioExplorer,
-                  Gallery, CustomStudio, EnquiryForm, Testimonials, ProcessTape, …
-  content/        designs, collections, process steps, testimonials
-  config/site.ts  brand + contact settings
-  lib/            WhatsApp message builders, SEO helpers
-  assets/work/    photographs of her actual pieces
-public/media/     atelier process clip
-```
-
-## How enquiries work
-
-Forms validate on the client, send a copy to `/api/enquiry` (rate-limited, optionally forwarded to `ENQUIRY_WEBHOOK_URL`), then open WhatsApp with a formatted message. Nothing is sent until the customer presses send. Inspiration images picked in the Custom Studio are previewed locally and attached in the WhatsApp chat.

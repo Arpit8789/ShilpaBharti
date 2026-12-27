@@ -1,218 +1,137 @@
 import type { StaticImageData } from "next/image";
+import type { L } from "@/lib/i18n";
 import type { CollectionSlug } from "./collections";
+import mor from "@/assets/cut/mor.webp";
+import morBack from "@/assets/cut/mor-back.webp";
+import morTassels from "@/assets/cut/mor-tassels.webp";
+import jharokha from "@/assets/cut/jharokha.webp";
+import chinar from "@/assets/cut/chinar.webp";
+import chinarCollar from "@/assets/cut/chinar-collar.webp";
+import arghya from "@/assets/cut/arghya.webp";
+import samandar from "@/assets/cut/samandar.webp";
+import samandarSleeve from "@/assets/cut/samandar-sleeve.webp";
+import dori from "@/assets/cut/dori.webp";
+import mela from "@/assets/cut/mela.webp";
+import melaBack from "@/assets/cut/mela-back.webp";
+import neelkanth from "@/assets/cut/neelkanth.webp";
+import sindoor from "@/assets/cut/sindoor.webp";
+import bagh from "@/assets/cut/bagh.webp";
+import kattha from "@/assets/cut/kattha.webp";
+import gulbagh from "@/assets/cut/gulbagh.webp";
+import tesu from "@/assets/cut/tesu.webp";
+import latkan from "@/assets/cut/latkan.webp";
+import neel from "@/assets/cut/neel.webp";
 
-import jharokhaBack from "@/assets/work/jharokha-back.jpg";
-import chinarPanel from "@/assets/work/chinar-front-panel.jpg";
-import chinarCollar from "@/assets/work/chinar-collar.jpg";
-import chinarPlacket from "@/assets/work/chinar-placket.jpg";
-import chinarSalwar from "@/assets/work/chinar-salwar.jpg";
-import melaBlouse from "@/assets/work/mela-blouse.jpg";
-import neelkanthSleeve from "@/assets/work/neelkanth-sleeve.jpg";
-import arghyaPallu from "@/assets/work/arghya-pallu.jpg";
-import arghyaBorder from "@/assets/work/arghya-border.jpg";
-import arghyaVratin from "@/assets/work/arghya-vratin.jpg";
-import arghyaDiya from "@/assets/work/arghya-diya.jpg";
-import sindoorBlouse from "@/assets/work/sindoor-blouse.jpg";
-import morFront from "@/assets/work/mor-mahal-front.jpg";
-import morBack from "@/assets/work/mor-mahal-back.jpg";
-import morLatkan from "@/assets/work/mor-mahal-latkan.jpg";
-import morTassels from "@/assets/work/mor-mahal-tassels.jpg";
-import baghBlouse from "@/assets/work/bagh-blouse.jpg";
-import katthaBlouse from "@/assets/work/kattha-blouse.jpg";
-import samandarSleeve from "@/assets/work/samandar-sleeve.jpg";
-import samandarFront from "@/assets/work/samandar-front.jpg";
-import samandarCut from "@/assets/work/samandar-cut.jpg";
-import samandarFabric from "@/assets/work/samandar-fabric.jpg";
-import doriBack from "@/assets/work/dori-back.jpg";
-import doriDetail from "@/assets/work/dori-detail.jpg";
-import latkanHanging from "@/assets/work/latkan-hanging.jpg";
-
-export type Shot = { src: StaticImageData; alt: string };
-
+export type Shot = { src: StaticImageData; alt: L };
 export type Design = {
   slug: string;
-  name: string;
-  meaning: string;
+  name: L;
+  meaning: L;
   categories: CollectionSlug[];
-  summary: string;
-  story: string;
-  details: string[];
-  palette: string[];
+  summary: L;
+  details: L[];
+  world: string;
+  ink: "dark" | "light";
   shots: Shot[];
-  featured?: boolean;
+  aiStyled?: boolean;
+  onRail?: boolean;
 };
+
+const l = (en: string, hi: string): L => ({ en, hi });
 
 export const designs: Design[] = [
   {
-    slug: "mor-mahal",
-    name: "Mor Mahal",
-    meaning: "the peacock palace",
-    categories: ["designer-blouses", "festive-wedding"],
-    summary: "Midnight-navy blouse with peacocks under palace arches, finished with hand-made latkans at the back.",
-    story:
-      "The front is a full scene — peacocks facing each other beneath pillared arches, worked in ivory thread and sequins. The back stays calm and plain so the tie-up doris and the little embroidered latkans can be the surprise.",
-    details: ["Embroidered front panel", "Plain back with tie-up dori", "Hand-made embroidered latkans", "Ivory piping on neckline"],
-    palette: ["#1d2540", "#d8d2c4", "#b98a4a"],
-    shots: [
-      { src: morFront, alt: "Navy blouse front embroidered with peacocks and palace arches in ivory thread and sequins" },
-      { src: morBack, alt: "Back of the navy blouse with a deep neck, tie-up dori and latkans" },
-      { src: morLatkan, alt: "Close-up of fabric latkans with gota trim and sequin motif" },
-      { src: morTassels, alt: "Pair of hand-made embroidered latkans laid flat before attaching" },
-    ],
-    featured: true,
+    slug: "mor-mahal", name: l("Mor Mahal", "मोर महल"), meaning: l("the peacock palace", "मोरों का महल"), categories: ["designer-blouses", "festive-wedding"], world: "#ffb21f", ink: "dark", onRail: true,
+    summary: l("Peacocks stand under palace arches across the front. The back stays plain, so the hand-made latkans get the last word.", "सामने महल की मेहराबों के नीचे मोर खड़े हैं। पीठ सादी रखी है, ताकि हाथ से बने लटकन की बात अलग रहे।"),
+    details: [l("Peacock and arch embroidery with sequins", "मोर और मेहराब की कढ़ाई, सितारों के साथ"), l("Tie-up dori at the back", "पीठ पर बाँधने वाली डोरी"), l("Embroidered latkans to match", "मेल खाते कढ़ाईदार लटकन"), l("Light piping around the neck", "गले पर हल्की पाइपिंग")],
+    shots: [{ src: mor, alt: l("Navy blouse front with embroidered peacocks and arches", "मोर और मेहराब की कढ़ाई वाला नेवी ब्लाउज़, सामने से") }, { src: morBack, alt: l("Back of the navy blouse with tie-up dori", "नेवी ब्लाउज़ की पीठ, डोरी के साथ") }, { src: morTassels, alt: l("Pair of embroidered navy latkans", "कढ़ाई वाले नेवी लटकन की जोड़ी") }],
   },
   {
-    slug: "jharokha",
-    name: "Jharokha",
-    meaning: "the arched window",
-    categories: ["designer-blouses", "festive-wedding"],
-    summary: "Rani-pink brocade blouse with a temple-arch back window framed in gota lace.",
-    story:
-      "The back opens like a jharokha — a pointed arch outlined with a fine gold lace. The yoke stays in plain silk with scattered butis so the brocade sleeves and lower band can glow.",
-    details: ["Arched open back framed with gota lace", "Brocade full sleeves", "Brocade lower band", "Gold piping at hem"],
-    palette: ["#c21d5c", "#d6b26a", "#7a0f37"],
-    shots: [{ src: jharokhaBack, alt: "Pink brocade blouse with an arched window back framed in gold lace" }],
-    featured: true,
+    slug: "jharokha", name: l("Jharokha", "झरोखा"), meaning: l("the arched window", "मेहराब वाली खिड़की"), categories: ["designer-blouses", "festive-wedding"], world: "#0f5a48", ink: "light", onRail: true,
+    summary: l("The back opens like a palace window: one pointed arch, framed in lace, set into rani-pink brocade.", "पीठ किसी महल की खिड़की की तरह खुलती है: रानी गुलाबी ब्रोकेड में एक नुकीली मेहराब, लेस से सजी।"),
+    details: [l("Pointed-arch back opening", "पीठ पर नुकीली मेहराब"), l("Lace frame and fine piping", "लेस का घेरा और बारीक पाइपिंग"), l("Brocade sleeves and lower band", "ब्रोकेड की आस्तीन और निचली पट्टी")],
+    shots: [{ src: jharokha, alt: l("Pink brocade blouse with a lace-framed arched back", "लेस वाली मेहराबदार पीठ का गुलाबी ब्रोकेड ब्लाउज़") }],
   },
   {
-    slug: "chinar",
-    name: "Chinar",
-    meaning: "after the Kashmiri plane tree",
-    categories: ["designer-suits", "salwar-suits", "kurtis-kurtas"],
-    summary: "Wine kurta covered in Kashmiri-style floral thread embroidery, with a mandarin collar and matching salwar.",
-    story:
-      "A fabric this busy needs a calm cut. The mandarin collar and narrow button placket are kept in plain wine so the vines and roses can run uninterrupted, ending in a wide zari border at the hem.",
-    details: ["Mandarin collar", "Button placket aligned to motif", "Zari border at hem", "Matching salwar with elastic waist"],
-    palette: ["#5e0f24", "#e2623e", "#e55a8c", "#2b6f86"],
-    shots: [
-      { src: chinarPanel, alt: "Front panel of a wine kurta densely embroidered with roses and vines, zari border at hem" },
-      { src: chinarCollar, alt: "Folded kurta showing mandarin collar and button placket over floral embroidery" },
-      { src: chinarPlacket, alt: "Kurta neckline with buttons down the placket" },
-      { src: chinarSalwar, alt: "Matching wine salwar with elastic waistband" },
-    ],
-    featured: true,
+    slug: "chinar", name: l("Chinar", "चिनार"), meaning: l("after Kashmir's great tree", "कश्मीर के पेड़ के नाम पर"), categories: ["designer-suits", "salwar-suits", "kurtis-kurtas"], world: "#bfe0d6", ink: "dark", onRail: true,
+    summary: l("Roses and vines climb the whole kurta. The collar and placket stay plain wine so nothing interrupts them.", "पूरे कुर्ते पर गुलाब और बेलें चढ़ती हैं। कॉलर और बटन पट्टी सादी रखी है, ताकि बेल कहीं न टूटे।"),
+    details: [l("All-over floral thread embroidery", "पूरे कपड़े पर फूलों की कढ़ाई"), l("Stand collar with a button placket", "खड़ा कॉलर और बटन पट्टी"), l("Worked border at the hem", "घेर पर सजा हुआ बॉर्डर"), l("Matching wine salwar", "मेल खाती वाइन रंग की सलवार")],
+    shots: [{ src: chinar, alt: l("Wine kurta panel covered in floral embroidery", "फूलों की कढ़ाई वाला वाइन कुर्ता") }, { src: chinarCollar, alt: l("Finished kurta with stand collar and buttons", "खड़े कॉलर और बटन वाला तैयार कुर्ता") }],
   },
   {
-    slug: "arghya",
-    name: "Arghya",
-    meaning: "the offering to the sun",
-    categories: ["festive-wedding", "custom-designed"],
-    summary: "Turmeric-yellow hand-painted saree telling the story of an offering at the river at sunrise.",
-    story:
-      "A sun with a tilak watches over women and men carrying baskets of fruit to the water. Lotus and diya borders run beneath, and the pallu ends in hand-tied tassels. Every figure is painted, not printed.",
-    details: ["Hand-painted pallu scene", "Lotus and diya borders", "Hand-tied tassels", "Painted diya motifs on the body"],
-    palette: ["#e8b21e", "#b8361f", "#8f1f6e", "#3aa3c8"],
-    shots: [
-      { src: arghyaPallu, alt: "Yellow saree pallu hand-painted with a sun and devotees carrying offerings" },
-      { src: arghyaVratin, alt: "Painted woman in a magenta dupatta holding a basket of fruit" },
-      { src: arghyaBorder, alt: "Outlined lotus and diya border along the saree edge" },
-      { src: arghyaDiya, alt: "Close-up of a hand-painted diya on yellow-green fabric" },
-    ],
-    featured: true,
+    slug: "arghya", name: l("Arghya", "अर्घ्य"), meaning: l("the offering to the sun", "सूर्य को अर्पण"), categories: ["festive-wedding", "custom-designed"], world: "#3a1a6b", ink: "light", onRail: true,
+    summary: l("A hand-painted saree. The sun looks on as a family carries baskets of fruit into the river.", "हाथ से रंगी साड़ी। सूरज देख रहा है, और परिवार फलों की टोकरियाँ लेकर नदी में उतर रहा है।"),
+    details: [l("Hand-painted scene", "हाथ से रंगा दृश्य"), l("Lotus and diya borders", "कमल और दीये का बॉर्डर"), l("Lace along the edge", "किनारे पर लेस")],
+    shots: [{ src: arghya, alt: l("Yellow saree painted with a sun and people carrying offerings", "सूरज और अर्घ्य ले जाते लोगों वाली पीली साड़ी") }],
   },
   {
-    slug: "samandar",
-    name: "Samandar",
-    meaning: "the sea",
-    categories: ["designer-blouses", "contemporary-ethnic", "festive-wedding"],
-    summary: "Sea-teal satin blouse with pleated sleeves and cuffs cut from the saree's mirror border.",
-    story:
-      "The saree's own border — mirrors, zari and scallops — became the cuffs. Above them, the sleeve is folded into soft pleats that fan out from the shoulder. A narrow silver piping traces the sweetheart neckline.",
-    details: ["Pleated sleeves", "Cuffs cut from the saree border", "Silver piping at neckline", "Button at the cuff"],
-    palette: ["#0f8a8c", "#c9d4d1", "#0a5a63"],
-    shots: [
-      { src: samandarSleeve, alt: "Teal satin sleeve with pleats and a mirror-work zari border cuff" },
-      { src: samandarFront, alt: "Front of a teal blouse with sweetheart neck and silver piping" },
-      { src: samandarCut, alt: "Cut blouse pieces laid out on the remaining saree fabric" },
-      { src: samandarFabric, alt: "Teal saree with paisley zari and mirror border, folded" },
-    ],
-    featured: true,
+    slug: "samandar", name: l("Samandar", "समंदर"), meaning: l("the sea", "सागर"), categories: ["designer-blouses", "contemporary-ethnic", "festive-wedding"], world: "#ff6a3d", ink: "dark", onRail: true,
+    summary: l("The saree's own mirror border became the cuffs. Above them, the sleeve folds into fine pleats.", "साड़ी के शीशे वाले बॉर्डर से ही आस्तीन का कफ़ बना। उसके ऊपर बारीक प्लीट।"),
+    details: [l("Pleated sleeves", "प्लीट वाली आस्तीन"), l("Cuffs cut from the saree border", "साड़ी के बॉर्डर से कटा कफ़"), l("Piped sweetheart neckline", "पाइपिंग वाला स्वीटहार्ट गला")],
+    shots: [{ src: samandarSleeve, alt: l("Teal sleeve with pleats and a mirror-work cuff", "प्लीट और शीशे के काम वाली फ़िरोज़ी आस्तीन") }, { src: samandar, alt: l("Front of the teal satin blouse", "फ़िरोज़ी साटन ब्लाउज़, सामने से") }],
   },
   {
-    slug: "dori",
-    name: "Dori",
-    meaning: "the cord",
-    categories: ["designer-blouses", "festive-wedding"],
-    summary: "Dusty-rose silk blouse with a keyhole back, gold lace frame and criss-cross gold cords ending in brocade latkans.",
-    story:
-      "Gold cords lace across an open keyhole and fall into little brocade cones. The same gold lace that frames the opening runs along the hem, tying the whole back together.",
-    details: ["Keyhole back with lace frame", "Criss-cross gold dori", "Brocade latkans", "Lace-trimmed hem"],
-    palette: ["#c45a6a", "#d4b16a", "#8a2d3c"],
-    shots: [
-      { src: doriBack, alt: "Rose blouse back with keyhole opening, gold lace edge and gold cord" },
-      { src: doriDetail, alt: "Close-up of gold cords and brocade latkans at the keyhole" },
-    ],
+    slug: "tesu", name: l("Tesu", "टेसू"), meaning: l("flame of the forest", "जंगल की आग"), categories: ["designer-suits", "festive-wedding"], world: "#1d2a6b", ink: "light", onRail: true,
+    summary: l("A floor-sweeping flared suit in flame orange, worn with a bandhani dupatta edged in lace.", "टेसू के फूल जैसा नारंगी घेरदार सूट, साथ में लेस वाला बाँधनी दुपट्टा।"),
+    details: [l("Full flare from the waist", "कमर से पूरा घेर"), l("Sheer full sleeves", "पारदर्शी पूरी आस्तीन"), l("Bandhani dupatta with lace border", "लेस बॉर्डर वाला बाँधनी दुपट्टा")],
+    shots: [{ src: tesu, alt: l("Flame-orange flared suit with bandhani dupatta", "बाँधनी दुपट्टे के साथ नारंगी घेरदार सूट") }],
   },
   {
-    slug: "mela",
-    name: "Mela",
-    meaning: "the fair",
-    categories: ["designer-blouses", "contemporary-ethnic"],
-    summary: "Ivory blouse alive with multicolour paisleys, sequins and thread work — like a fair in full swing.",
-    story:
-      "With this much colour, the panels have to meet cleanly. The princess seams are placed so the paisleys flow across the body instead of being chopped at the joins.",
-    details: ["Multicolour embroidered fabric", "Sequin highlights", "Princess-line panels", "Pattern matched at seams"],
-    palette: ["#efeee6", "#e8742a", "#1fa37a", "#b03b8a"],
-    shots: [{ src: melaBlouse, alt: "Ivory blouse with multicolour paisley and floral embroidery and sequins" }],
+    slug: "mela", name: l("Mela", "मेला"), meaning: l("the village fair", "गाँव का मेला"), categories: ["designer-blouses", "contemporary-ethnic"], world: "#6b1e5b", ink: "light", onRail: true,
+    summary: l("Every colour at once on ivory: paisleys, flowers and sequins, front and back.", "सफ़ेद ज़मीन पर सारे रंग एक साथ: कैरी, फूल और सितारे, आगे भी, पीछे भी।"),
+    details: [l("Multicolour embroidery with sequins", "रंगबिरंगी कढ़ाई और सितारे"), l("Large motifs placed on front and back", "आगे और पीछे बड़े बूटे"), l("Button-back opening", "पीछे बटन")],
+    shots: [{ src: mela, alt: l("Ivory blouse with multicolour paisley embroidery, front", "रंगीन कैरी कढ़ाई वाला सफ़ेद ब्लाउज़, सामने से") }, { src: melaBack, alt: l("Back of the ivory embroidered blouse", "सफ़ेद कढ़ाईदार ब्लाउज़ की पीठ") }],
   },
   {
-    slug: "neelkanth",
-    name: "Neelkanth",
-    meaning: "the blue-throated one",
-    categories: ["designer-blouses", "contemporary-ethnic"],
-    summary: "Turquoise paisley jacquard sleeve finished with a pearl button and a silver-edged slit.",
-    story:
-      "A jacquard this shiny shows every wobble, so the sleeve is cut on a careful grain and closed with a single pearl button at the wrist.",
-    details: ["Paisley jacquard", "Pearl button cuff", "Silver-edged slit"],
-    palette: ["#1fa6c4", "#c8d6d8", "#0c5d78"],
-    shots: [{ src: neelkanthSleeve, alt: "Turquoise paisley jacquard sleeve with a pearl button" }],
+    slug: "neelkanth", name: l("Neelkanth", "नीलकंठ"), meaning: l("the blue-throated one", "नीले कंठ वाला"), categories: ["designer-blouses", "contemporary-ethnic"], world: "#7a1022", ink: "light", onRail: true,
+    summary: l("Turquoise paisley that shifts with the light, closed at the wrist with a single button.", "फ़िरोज़ी कैरी, जो रोशनी के साथ रंग बदलती है। कलाई पर बस एक बटन।"),
+    details: [l("Paisley jacquard", "कैरी वाला जैकार्ड"), l("Silver piping", "चाँदी जैसी पाइपिंग"), l("Buttoned cuff", "बटन वाला कफ़")],
+    shots: [{ src: neelkanth, alt: l("Turquoise paisley blouse with a full sleeve", "पूरी आस्तीन वाला फ़िरोज़ी कैरी ब्लाउज़") }],
   },
   {
-    slug: "sindoor",
-    name: "Sindoor",
-    meaning: "the vermilion",
-    categories: ["designer-blouses", "festive-wedding"],
-    summary: "Vermilion silk blouse with woven-border elbow cuffs and a gold-piped round neck.",
-    story: "A classic, done precisely — the border is set straight on both cuffs and a thin gold piping finishes the neck.",
-    details: ["Woven border cuffs", "Gold piping at neck", "Elbow-length sleeves"],
-    palette: ["#a8121b", "#d4a54a", "#6d0b12"],
-    shots: [{ src: sindoorBlouse, alt: "Vermilion silk blouse with patterned border at the cuffs" }],
+    slug: "dori", name: l("Dori", "डोरी"), meaning: l("the cord", "बाँधने वाली डोर"), categories: ["designer-blouses", "festive-wedding"], world: "#c8e63c", ink: "dark",
+    summary: l("Cords cross over an open keyhole and fall into little brocade tassels.", "खुले कीहोल पर डोरियाँ एक दूसरे को काटती हैं और ब्रोकेड के लटकन पर रुकती हैं।"),
+    details: [l("Keyhole back framed in lace", "लेस से घिरा कीहोल"), l("Metallic dori", "चमकीली डोरी"), l("Brocade latkans", "ब्रोकेड के लटकन")],
+    shots: [{ src: dori, alt: l("Rose blouse with a keyhole back, cords and latkans", "कीहोल पीठ, डोरी और लटकन वाला गुलाबी ब्लाउज़") }],
   },
   {
-    slug: "bagh",
-    name: "Bagh",
-    meaning: "the garden",
-    categories: ["designer-blouses", "contemporary-ethnic"],
-    summary: "Teal floral-paisley print blouse with a contrast rust piping on a wide boat neck.",
-    story: "An everyday print given a sharper edge — a wide neckline traced in rust piping and darts placed for a clean fit.",
-    details: ["Printed teal fabric", "Rust contrast piping", "Wide neckline"],
-    palette: ["#0f7a6c", "#c2552e", "#e7c49a"],
-    shots: [{ src: baghBlouse, alt: "Teal floral and paisley print blouse with rust piping at the neck" }],
+    slug: "gulbagh", name: l("Gulbagh", "गुलबाग़"), meaning: l("the flower garden", "फूलों का बाग़"), categories: ["kurtis-kurtas", "contemporary-ethnic"], world: "#f7a8bd", ink: "dark",
+    summary: l("Small red blooms on white, with a neat stand collar that parts at the throat.", "सफ़ेद पर छोटे लाल फूल, और गले पर हल्का सा खुलता खड़ा कॉलर।"),
+    details: [l("Botanical print", "फूलों वाला प्रिंट"), l("Split stand collar", "बीच से खुला खड़ा कॉलर"), l("Shaped with darts", "डार्ट से दिया आकार")],
+    shots: [{ src: gulbagh, alt: l("White floral print top with a stand collar", "खड़े कॉलर वाला सफ़ेद फूलदार टॉप") }],
   },
   {
-    slug: "kattha",
-    name: "Kattha",
-    meaning: "the catechu brown",
-    categories: ["designer-blouses", "kurtis-kurtas"],
-    summary: "Kattha-brown cotton blouse with woven border cuffs for long, easy days.",
-    story: "Cotton that breathes, sleeves long enough for an office day, and a border at the wrist for just enough ceremony.",
-    details: ["Cotton", "Full sleeves", "Woven border cuffs"],
-    palette: ["#5b1a26", "#c4b49a"],
-    shots: [{ src: katthaBlouse, alt: "Brown-maroon cotton blouse with long sleeves and woven border cuffs" }],
+    slug: "sindoor", name: l("Sindoor", "सिंदूर"), meaning: l("the red of beginnings", "शुरुआत का लाल"), categories: ["designer-blouses", "festive-wedding"], world: "#a9d8e8", ink: "dark",
+    summary: l("A classic red blouse, with the woven border set straight on both cuffs.", "एक सदाबहार लाल ब्लाउज़, दोनों कफ़ पर सीधा बैठा बुना हुआ बॉर्डर।"),
+    details: [l("Woven border cuffs", "बुने बॉर्डर का कफ़"), l("Fine piping at the neck", "गले पर बारीक पाइपिंग"), l("Elbow sleeves", "कोहनी तक आस्तीन")],
+    shots: [{ src: sindoor, alt: l("Red blouse with patterned border cuffs", "बॉर्डर वाले कफ़ का लाल ब्लाउज़") }],
   },
   {
-    slug: "latkan",
-    name: "Latkan",
-    meaning: "the hanging tassel",
-    categories: ["accents"],
-    summary: "Velvet latkans with silver lace and embroidered cones — made to order for blouses, lehengas and potlis.",
-    story: "Small pieces that take the longest. Velvet pillows edged in lace, gold cords, and gathered embroidered cones that sway as you walk.",
-    details: ["Velvet", "Silver lace edging", "Embroidered cones", "Gold cord"],
-    palette: ["#6e0d1c", "#c9c9c9", "#b88a3a"],
-    shots: [{ src: latkanHanging, alt: "Maroon velvet latkans with silver lace and embroidered cones hanging on a wall" }],
+    slug: "bagh", name: l("Bagh", "बाग़"), meaning: l("the garden", "बग़ीचा"), categories: ["designer-blouses", "contemporary-ethnic"], world: "#ff8fa3", ink: "dark",
+    summary: l("A busy teal garden print, sharpened with one line of rust piping.", "फ़िरोज़ी बाग़ का प्रिंट, और उसे सँवारती जंग रंग की एक पाइपिंग।"),
+    details: [l("Paisley and flower print", "कैरी और फूलों का प्रिंट"), l("Contrast piping", "अलग रंग की पाइपिंग"), l("Wide neckline", "चौड़ा गला")],
+    shots: [{ src: bagh, alt: l("Teal paisley print blouse", "फ़िरोज़ी कैरी प्रिंट ब्लाउज़") }],
+  },
+  {
+    slug: "kattha", name: l("Kattha", "कत्था"), meaning: l("the deep betel brown", "पान वाला गहरा रंग"), categories: ["designer-blouses"], world: "#e3c93a", ink: "dark",
+    summary: l("Plain and quiet through the body, then a band of tiny woven coins at each wrist.", "पूरा ब्लाउज़ सादा और शांत, फिर हर कलाई पर बुने हुए छोटे सिक्कों की पट्टी।"),
+    details: [l("Long sleeves", "लंबी आस्तीन"), l("Woven border at the cuffs", "कफ़ पर बुना बॉर्डर"), l("Fitted waistband", "फ़िटेड कमर पट्टी")],
+    shots: [{ src: kattha, alt: l("Deep maroon blouse with woven border cuffs", "बुने बॉर्डर वाला गहरा मरून ब्लाउज़") }],
+  },
+  {
+    slug: "latkan", name: l("Latkan", "लटकन"), meaning: l("the one that sways", "जो झूलता रहे"), categories: ["accents"], world: "#12a5a8", ink: "dark", onRail: true,
+    summary: l("Velvet squares edged in lace, with gathered cones that swing when you walk.", "लेस लगे मख़मली चौकोर, और नीचे झूलते हुए फुँदने।"),
+    details: [l("Velvet with lace edging", "मख़मल और लेस"), l("Gathered, embroidered cones", "कढ़ाईदार फुँदने"), l("Made for blouses, lehengas and potlis", "ब्लाउज़, लहंगे और पोटली के लिए")],
+    shots: [{ src: latkan, alt: l("Maroon velvet latkans", "मरून मख़मली लटकन") }],
+  },
+  {
+    slug: "neel", name: l("Neel", "नील"), meaning: l("indigo", "नीला रंग"), categories: ["designer-suits", "kurtis-kurtas", "contemporary-ethnic"], world: "#f2a65a", ink: "dark", aiStyled: true,
+    summary: l("An idea for an indigo flared suit: a dotted yoke, covered buttons and scalloped trousers.", "नीले घेरदार सूट का एक ख़याल: बिंदी वाला योक, कपड़े के बटन और लहरदार किनारे की पैंट।"),
+    details: [l("Contrast yoke with covered buttons", "अलग योक और कपड़े के बटन"), l("Wide flare", "चौड़ा घेर"), l("Scalloped hems", "लहरदार किनारा")],
+    shots: [{ src: neel, alt: l("AI visualisation of an indigo flared suit on a model", "नीले घेरदार सूट की AI से बनी तस्वीर") }],
   },
 ];
 
-export const designBySlug = (slug: string) => designs.find((d) => d.slug === slug);
-export const designsIn = (slug: CollectionSlug) => designs.filter((d) => d.categories.includes(slug));
-export const featured = designs.filter((d) => d.featured);
+export const designBySlug = (s: string) => designs.find((d) => d.slug === s);
+export const designsIn = (c: CollectionSlug) => designs.filter((d) => d.categories.includes(c));
+export const railDesigns = designs.filter((d) => d.onRail);
