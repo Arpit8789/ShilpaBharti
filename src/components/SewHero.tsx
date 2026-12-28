@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { MachineHandle } from "@/lib/machine";
 import { site } from "@/config/site";
 import { href } from "@/lib/i18n";
+import { createSound } from "@/lib/sound";
 import posterTall from "@/assets/machine-tall.webp";
 import poster from "@/assets/machine.webp";
 import { threads, useApp } from "./App";
@@ -17,7 +18,7 @@ export function SewHero() {
   const sec = useRef<HTMLElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const api = useRef<MachineHandle | null>(null);
-  const audio = useRef<{ ctx: AudioContext; buf: AudioBuffer; hum: GainNode } | null>(null);
+  const audio = useRef<ReturnType<typeof createSound> | null>(null);
   const run = useRef(false);
   const downAt = useRef(0);
   const [ready, setReady] = useState(false);
@@ -27,56 +28,14 @@ export function SewHero() {
   const wx = useSpring(useTransform(mx, [-1, 1], [26, -26]), { stiffness: 60, damping: 18 });
   const first = useRef(thread);
 
-  const tick = useCallback((speed: number) => {
-    const a = audio.current;
-    if (!a) return;
-    const t = a.ctx.currentTime;
-    const s = a.ctx.createBufferSource();
-    s.buffer = a.buf;
-    s.playbackRate.value = 0.85 + Math.random() * 0.25;
-    const f = a.ctx.createBiquadFilter();
-    f.type = "bandpass";
-    f.frequency.value = 1700 + Math.random() * 500;
-    const g = a.ctx.createGain();
-    g.gain.value = 0.22 + speed * 0.2;
-    s.connect(f).connect(g).connect(a.ctx.destination);
-    s.start(t);
-    const o = a.ctx.createOscillator();
-    const og = a.ctx.createGain();
-    o.frequency.setValueAtTime(230, t);
-    o.frequency.exponentialRampToValueAtTime(90, t + 0.06);
-    og.gain.setValueAtTime(0.16, t);
-    og.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
-    o.connect(og).connect(a.ctx.destination);
-    o.start(t);
-    o.stop(t + 0.09);
-  }, []);
-
   const start = useCallback(() => {
     run.current = true;
     setOn(true);
     api.current?.setSpeed(1);
     navigator.vibrate?.(12);
     try {
-      if (!audio.current) {
-        const ctx = new AudioContext();
-        const buf = ctx.createBuffer(1, ctx.sampleRate * 0.06, ctx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.009));
-        const hum = ctx.createGain();
-        const low = ctx.createBiquadFilter();
-        const osc = ctx.createOscillator();
-        hum.gain.value = 0;
-        low.frequency.value = 420;
-        osc.type = "sawtooth";
-        osc.frequency.value = 112;
-        osc.connect(low).connect(hum).connect(ctx.destination);
-        osc.start();
-        audio.current = { ctx, buf, hum };
-      }
-      const { ctx, hum } = audio.current;
-      ctx.resume();
-      hum.gain.setTargetAtTime(0.03, ctx.currentTime, 0.12);
+      audio.current ??= createSound();
+      audio.current.start(() => api.current?.pace() ?? { speed: 0.1, turn: 0 });
     } catch {}
   }, []);
 
@@ -86,8 +45,7 @@ export function SewHero() {
     setOn(false);
     downAt.current = 0;
     api.current?.setSpeed(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.1);
-    const a = audio.current;
-    a?.hum.gain.setTargetAtTime(0, a.ctx.currentTime, 0.08);
+    audio.current?.stop();
   }, []);
   const flip = useCallback(() => (run.current ? stop() : start()), [start, stop]);
 
@@ -95,11 +53,12 @@ export function SewHero() {
     let dead = false;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const boot = async () => {
+      audio.current ??= createSound();
       try {
         await document.fonts.ready;
         const { createMachine } = await import("@/lib/machine");
         if (dead || !cv.current) return;
-        api.current = createMachine(cv.current, { text: hi ? site.nameHi : site.name, thread: threads[first.current].hex, still, onStitch: (_, v) => { if (!run.current) return; setN((x) => x + 1); tick(v); }, onReady: () => setReady(true) });
+        api.current = createMachine(cv.current, { text: hi ? site.nameHi : site.name, thread: threads[first.current].hex, still, onStitch: () => { if (run.current) setN((x) => x + 1); }, onReady: () => setReady(true) });
       } catch {
         setReady(false);
       }
@@ -129,10 +88,10 @@ export function SewHero() {
       setOn(false);
       api.current?.dispose();
       api.current = null;
-      audio.current?.ctx.close();
+      audio.current?.dispose();
       audio.current = null;
     };
-  }, [hi, tick, stop]);
+  }, [hi, stop]);
 
   useEffect(() => api.current?.setThread(threads[thread].hex), [thread, ready]);
 
@@ -143,7 +102,7 @@ export function SewHero() {
   };
   useEffect(() => {
     const up = (e: Event) => {
-      audio.current?.ctx.resume();
+      audio.current?.resume();
       if (downAt.current && e.timeStamp - downAt.current > 350) stop();
       downAt.current = 0;
     };
@@ -184,9 +143,10 @@ export function SewHero() {
         <canvas ref={cv} aria-hidden onClick={flip} className={`absolute inset-0 h-full w-full cursor-pointer transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`} />
       </div>
       <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between lg:justify-end lg:gap-4 lg:pb-7 lg:pl-[clamp(18px,4.5vw,72px)]">
-        <div className="px-[18px] pt-[84px] lg:max-w-[min(26vw,430px)] lg:p-0">
-          <h1 className="text-[8vw] lg:text-[clamp(1.75rem,3vw,3rem)]">{hi ? "एक औरत के हाथों सिला। एक औरत के लिए।" : "Sewn by one woman, for one woman at a time."}</h1>
-          <p className="mt-3 hidden max-w-[36ch] text-lg lg:block">{hi ? "शिल्पा हर ब्लाउज़, सूट और लहंगा ख़ुद सोचती हैं, ख़ुद काटती हैं और ख़ुद सिलती हैं।" : "Shilpa imagines, cuts and stitches every blouse, suit and lehenga herself."}</p>
+        <div className="px-[18px] pt-[78px] lg:max-w-[min(26vw,430px)] lg:p-0">
+          <h1 className="text-[10vw] leading-[1.06] lg:whitespace-nowrap lg:text-[clamp(2rem,min(6vw-26px,14vh-46px),4.2rem)]">{hi ? <>लोग पूछेंगे,<br />“किसने सिला?”</> : <>They will ask<br />who made it.</>}</h1>
+          <p className="mt-1.5 max-w-[36ch] text-[4.6vw] font-semibold leading-snug lg:mt-3 lg:text-xl">{hi ? "मुस्कुराकर कहिएगा, शिल्पा ने।" : "Smile, and say Shilpa did."}</p>
+          <p className="mt-1 hidden max-w-[38ch] text-base min-[1180px]:block">{hi ? "हर ब्लाउज़, सूट और लहंगा वो ख़ुद सोचती, काटती और सिलती हैं। सिर्फ़ आपकी नाप पर।" : "She designs, cuts and stitches every blouse, suit and lehenga herself, to your measurements."}</p>
         </div>
         <div className="pointer-events-auto relative h-[164px] bg-mist px-[18px] pt-4 lg:h-auto lg:w-[330px] lg:bg-transparent lg:p-0">
           <span aria-hidden className="seam absolute inset-x-0 top-0 text-[var(--color-genda)] lg:hidden" />

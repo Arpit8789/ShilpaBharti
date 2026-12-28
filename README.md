@@ -50,3 +50,7 @@ Add only real quotes, with permission to publish:
 ```ts
 { name: "Name", piece: "Blouse", quote: "Their words" }
 ```
+
+## Sound credit
+
+`public/media/machine.mp3` is edited from "Sewing machine, slow speed" (sound 1115) by Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/sewing-machine-slow-speed-s1115.html), released under [CC0](https://bigsoundbank.com/licenses.html).

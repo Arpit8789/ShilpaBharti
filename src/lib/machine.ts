@@ -1,3 +1,4 @@
+import { STITCH_RATE } from "./sound";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -14,6 +15,7 @@ export type MachineHandle = {
   setSpeed: (v: number) => void;
   setThread: (hex: string) => void;
   setPointer: (x: number, y: number) => void;
+  pace: () => { speed: number; turn: number };
   setRunning: (v: boolean) => void;
   dispose: () => void;
 };
@@ -93,7 +95,7 @@ function wood() {
   return t;
 }
 
-export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; thread: string; still: boolean; onStitch: (n: number, speed: number) => void; onReady: () => void }): MachineHandle {
+export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; thread: string; still: boolean; onStitch: () => void; onReady: () => void }): MachineHandle {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -370,7 +372,7 @@ export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; t
     }
     count++;
     tex.needsUpdate = true;
-    if (notify) opts.onStitch(count, speed);
+    if (notify) opts.onStitch();
   };
 
   let speed = 0;
@@ -438,10 +440,10 @@ export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; t
   const tick = (now: number) => {
     raf = 0;
     if (!on) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     speed += (target - speed) * Math.min(1, dt * 4);
-    const dp = speed * dt * Math.PI * 2 * 7;
+    const dp = speed * dt * Math.PI * 2 * STITCH_RATE;
     const before = Math.floor(phase / (Math.PI * 2));
     phase += dp;
     const after = Math.floor(phase / (Math.PI * 2));
@@ -475,6 +477,7 @@ export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; t
       wake();
     },
     setPointer: (x, y) => ptr.set(x, y),
+    pace: () => ({ speed, turn: (phase / (Math.PI * 2)) % 1 }),
     setRunning: (v) => {
       on = v;
       if (v) wake();
