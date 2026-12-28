@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { designBySlug } from "@/content/designs";
@@ -19,6 +20,11 @@ export function Jhola() {
   const [note, setNote] = useState("");
   const [typing, setTyping] = useState(false);
   const [origin, setOrigin] = useState<string>(site.url);
+  const path = usePathname();
+  const home = ["/", "/hi", "/en"].includes(path);
+  const [top, setTop] = useState(true);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => setTop(y < 200));
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
@@ -56,9 +62,9 @@ export function Jhola() {
 
   return (
     <>
-      <button id="jhola-button" onClick={() => setOpen(true)} aria-label={hi ? `झोला खोलें, ${bag.length} चीज़ें` : `Open your jhola, ${bag.length} pieces`} className="fixed bottom-4 right-4 z-40 flex h-[58px] min-w-[58px] items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-3.5 lg:h-16 lg:px-5 font-semibold text-white shadow-[0_12px_30px_-8px_rgba(36,8,31,.6)] transition-transform duration-300 hover:-translate-y-1 md:bottom-7 md:right-7">
+      <button id="jhola-button" onClick={() => setOpen(true)} aria-label={hi ? `झोला खोलें, ${bag.length} चीज़ें` : `Open your jhola, ${bag.length} pieces`} className="group fixed bottom-4 right-4 z-40 flex h-[58px] min-w-[58px] items-center justify-center gap-2 rounded-full bg-[#1f9d55] lg:gap-1.5 px-3.5 lg:h-16 lg:px-5 font-semibold text-white shadow-[0_12px_30px_-8px_rgba(36,8,31,.6)] transition-transform duration-300 hover:-translate-y-1 md:bottom-7 md:right-7">
         <WaIcon className="h-7 w-7" />
-        <span className="hidden lg:inline">{hi ? "शिल्पा से बात" : "Ask Shilpa"}</span>
+        <span className={`hidden overflow-hidden whitespace-nowrap transition-[max-width] duration-500 ease-silk group-hover:max-w-40 lg:block ${top && home ? "max-w-40" : "max-w-0"}`}>{hi ? "शिल्पा से बात" : "Ask Shilpa"}</span>
         {bag.length > 0 && <motion.span key={bag.length} initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-8 min-w-8 place-items-center rounded-full bg-[var(--thread)] px-2 text-[var(--thread-ink)]">{bag.length}</motion.span>}
       </button>
       <AnimatePresence>

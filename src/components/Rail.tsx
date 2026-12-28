@@ -128,7 +128,7 @@ export function Rail() {
   return (
     <section aria-labelledby="rail-h" className={`relative overflow-hidden pb-10 pt-8 md:pt-6 transition-colors duration-700 ${light ? "text-mist" : "text-jamun"}`} style={{ backgroundColor: d.world }}>
       <div className="flex flex-wrap items-end justify-between gap-4 gutter">
-        <h2 id="rail-h" className="h-mid max-w-[18ch]">{hi ? "उनकी अलगनी से। पकड़िए और खींचिए।" : "Straight off her rail. Grab it and pull."}</h2>
+        <h2 id="rail-h" className="h-mid max-w-[18ch] lg:max-w-none">{hi ? "उनकी अलगनी से। पकड़िए और खींचिए।" : "Straight off her rail. Grab it and pull."}</h2>
         <div className="flex gap-2">
           <button onClick={() => go(cur - 1)} disabled={cur === 0} aria-label={hi ? "पिछला" : "Previous"} className="chip !min-w-14 text-xl disabled:opacity-35">←</button>
           <button onClick={() => go(cur + 1)} disabled={cur === items.length - 1} aria-label={hi ? "अगला" : "Next"} className="chip !min-w-14 text-xl disabled:opacity-35">→</button>
@@ -143,7 +143,7 @@ export function Rail() {
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); }}
         onPointerDown={(e) => { const s = st.current; s.drag = true; s.px = e.clientX; s.moved = 0; s.goal = null; s.v = 0; }}
         onDragStart={(e) => e.preventDefault()}
-        className="relative mt-6 h-[min(42vh,350px)] md:h-[min(54vh,540px)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="relative mt-6 h-[min(42vh,350px)] md:h-[min(52vh,540px)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         <div aria-hidden className="absolute inset-x-0 top-[6px] z-20 h-[14px] bg-[linear-gradient(#fff,#b9b2c8_45%,#6f667e)] shadow-[0_10px_16px_-6px_rgba(36,8,31,.5)]" />
         {items.map((x, i) => (
@@ -159,7 +159,7 @@ export function Rail() {
         <AnimatePresence mode="wait">
           <motion.div key={d.slug} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.28 }} className="grid items-end gap-5 md:grid-cols-[1fr_minmax(0,460px)] lg:pr-[180px]">
             <div>
-              <h3 className="text-[clamp(3rem,8vw,7.5rem)] !leading-[1.05]">{t(d.name)}</h3>
+              <h3 className="text-[clamp(3rem,min(8vw,13vh),7.5rem)] !leading-[1.05]">{t(d.name)}</h3>
               <p className="text-xl">{t(d.meaning)}</p>
             </div>
             <div>

@@ -27,7 +27,7 @@
 }
 
 @utility gutter { padding-inline: clamp(18px, 4.5vw, 72px); }
-@utility h-big { font-family: var(--font-display); font-size: clamp(2.5rem, 6.4vw, 6rem); }
+@utility h-big { font-family: var(--font-display); font-size: clamp(2.5rem, min(6.4vw, 10.5vh), 6rem); }
 @utility h-mid { font-family: var(--font-display); font-size: clamp(1.9rem, 3.8vw, 3.4rem); }
 
 .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 10px 24px; font-weight: 650; line-height: 1.2; position: relative; background: var(--b, var(--color-jamun)); color: var(--f, var(--color-mist)); transition: transform 0.35s var(--ease-silk); }

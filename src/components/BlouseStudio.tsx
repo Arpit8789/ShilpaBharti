@@ -40,12 +40,12 @@ export function BlouseStudio({ onChange, head = "h2" }: { onChange?: (s: Spec) =
   const msg = [hello(lang), "", hi ? "मैंने वेबसाइट पर ये ब्लाउज़ डिज़ाइन किया है:" : "I designed this blouse on your website:", ...specLines(s, lang), "", hi ? "डिज़ाइन यहाँ देखिए:" : "See my design here:", link, "", hi ? "क्या आप इसे बना सकती हैं? क़ीमत और समय बता दीजिए।" : "Can you make it? Please tell me the price and how long it takes."].join("\n");
 
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+    <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
       <Suspense fallback={null}><Load set={setS} /></Suspense>
       <div className="lg:sticky lg:top-24">
-        <H className="h-big">{hi ? "अपनी पीठ ख़ुद डिज़ाइन करें" : "Design your own back"}</H>
+        <H className="h-big lg:text-[clamp(2.4rem,min(4.4vw,9vh),4.6rem)]">{hi ? "अपनी पीठ ख़ुद डिज़ाइन करें" : "Design your own back"}</H>
         <p className="mt-3 max-w-[46ch] text-lg">{hi ? "बिंदु को पकड़कर गला गहरा या ऊँचा कीजिए। कपड़े शिल्पा के असली काम से हैं।" : "Drag the bead to deepen the neck. The patterned fabrics are photographed from Shilpa's real pieces."}</p>
-        <div ref={art} className="relative mt-4">
+        <div ref={art} className="relative mx-auto mt-4 lg:max-w-[max(460px,calc((100vh-290px)*1.52))]">
           <BlouseArt s={s} className="w-full" />
           <div
             role="slider"

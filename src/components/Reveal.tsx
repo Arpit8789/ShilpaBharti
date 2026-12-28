@@ -61,7 +61,7 @@ export function Video({ name, label, className = "" }: { name: string; label: st
   const { t } = useApp();
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <video ref={ref} src={`/media/${name}.mp4`} poster={`/media/${name}.jpg`} muted loop playsInline preload="none" aria-label={label} onPlay={() => setOn(true)} onPause={() => setOn(false)} className="h-full w-full object-cover" />
+      <video ref={ref} src={`/media/${name}.mp4`} poster={`/media/${name}.jpg`} muted loop playsInline preload="none" aria-label={label} onPlay={() => setOn(true)} onPause={() => setOn(false)} className="absolute inset-0 h-full w-full object-cover" />
       <button onClick={() => { const v = ref.current!; if (v.paused) v.play(); else v.pause(); }} className="absolute bottom-3 left-3 min-h-11 bg-jamun px-4 font-semibold text-mist">{on ? t({ en: "Pause", hi: "रोकें" }) : t({ en: "Play", hi: "चलाएँ" })}</button>
     </div>
   );

@@ -426,7 +426,7 @@ export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; t
     const mid = camera.aspect < 1.35;
     const dist = tall ? 8.05 / (0.48 * camera.aspect) : mid ? 19 : 15.6;
     const az = -0.42 + cam.x * 0.26;
-    look.set(tall ? 1.95 : mid ? 0.45 : 0.1, tall ? 4.75 - 8.05 / camera.aspect / 2 + 8.05 * 0.5 : 1.42, 0.2);
+    look.set(tall ? 1.95 : mid ? 0.45 : Math.max(-2.2, Math.min(0.1, 5.6 - 3.745 * camera.aspect)), tall ? 4.75 - 8.05 / camera.aspect / 2 + 8.05 * 0.5 : 1.42, 0.2);
     camera.position.set(look.x + Math.sin(az) * dist, (tall ? look.y + 3.6 : 4.6) - cam.y * 1.1, Math.cos(az) * dist);
     camera.lookAt(look);
     renderer.render(scene, camera);

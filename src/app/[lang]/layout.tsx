@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 export default async function Layout({ children, params }: LangParams & { children: React.ReactNode }) {
   const lang = asLang((await params).lang);
-  const ld = { "@context": "https://schema.org", "@type": "ClothingStore", name: site.name, alternateName: site.nameHi, url: site.url, image: `${site.url}/og.jpg`, telephone: `+${site.whatsapp}`, founder: { "@type": "Person", name: site.designer }, sameAs: [site.instagram.url] };
+  const ld = { "@context": "https://schema.org", "@type": "ClothingStore", name: site.name, alternateName: site.nameHi, url: site.url, image: `${site.url}/og.jpg`, telephone: `+${site.whatsapp}`, founder: { "@type": "Person", name: site.fullName }, sameAs: [site.instagram.url] };
   return (
     <html lang={lang === "hi" ? "hi-IN" : "en-IN"} className={`${rozha.variable} ${anek.variable}`}>
       <body>

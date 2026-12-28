@@ -27,7 +27,10 @@ export function Logo() {
         <ellipse cx="24" cy="10" rx="1.300" ry="3.400" fill="var(--thread)" />
         <path d="M24 10C10 12 4 22 11 28s14-4 6-8" stroke="var(--thread)" strokeWidth="2.600" fill="none" strokeLinecap="round" style={{ paintOrder: "stroke" }} />
       </svg>
-      <span className="font-display text-[1.35rem] leading-none sm:text-[1.7rem]">{lang === "hi" ? site.nameHi : site.name}</span>
+      <span className="flex flex-col">
+        <span className="font-display text-[1.35rem] leading-none sm:text-[1.6rem]">{lang === "hi" ? site.nameHi : site.name}</span>
+        <span className="mt-0.5 whitespace-nowrap text-[11.5px] font-semibold leading-none sm:text-[13px]">{lang === "hi" ? site.fullNameHi : `by ${site.fullName}`}</span>
+      </span>
     </span>
   );
 }
@@ -61,13 +64,13 @@ export function Header() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <div className="relative flex rounded-full bg-jamun p-1 font-semibold text-mist" role="group" aria-label="Language / भाषा">
               {(["en", "hi"] as const).map((l) => (
-                <Link key={l} href={swapLang(path, l)} hrefLang={l} lang={l} scroll={false} aria-current={lang === l ? "true" : undefined} className={`relative grid h-10 min-w-11 place-items-center rounded-full px-2 sm:px-3 ${lang === l ? "text-[var(--thread-ink)]" : ""}`}>
+                <Link key={l} href={swapLang(path, l)} hrefLang={l} lang={l} scroll={false} aria-current={lang === l ? "true" : undefined} className={`relative grid h-10 min-w-11 place-items-center rounded-full px-2 max-[349px]:min-w-9 max-[349px]:px-1.5 sm:px-3 ${lang === l ? "text-[var(--thread-ink)]" : ""}`}>
                   {lang === l && <motion.span layoutId="lang" className="absolute inset-0 rounded-full bg-[var(--thread)]" />}
                   <span className="relative">{l === "en" ? "EN" : "हिंदी"}</span>
                 </Link>
               ))}
             </div>
-            <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu" className="btn !min-h-12 !px-4 sm:!px-5">{open ? t({ en: "Close", hi: "बंद" }) : t({ en: "Menu", hi: "मेन्यू" })}</button>
+            <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu" className="btn !min-h-12 !px-4 max-[349px]:!px-3 sm:!px-5">{open ? t({ en: "Close", hi: "बंद" }) : t({ en: "Menu", hi: "मेन्यू" })}</button>
           </div>
         </div>
       </motion.header>

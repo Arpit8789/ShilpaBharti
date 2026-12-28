@@ -175,20 +175,20 @@ export function SewHero() {
       }}
       className="relative h-[100svh] min-h-[610px] overflow-hidden bg-lilac"
     >
-      <motion.p aria-hidden style={{ x: wx }} className={`absolute inset-x-0 hidden text-center font-display text-white lg:block ${hi ? "top-[3%] text-[29vw] leading-[1.2]" : "top-[9%] text-[27vw] leading-none"}`}>
+      <motion.p aria-hidden style={{ x: wx }} className={`absolute hidden whitespace-nowrap font-display text-white lg:block ${hi ? "left-[13vw] top-[7%] text-[min(27vw,31vh)] leading-[1.25]" : "left-[4vw] top-[11%] text-[min(36vh,calc((45vw+clamp(0px,50vw-73.4vh,30.7vh)-15vh)/3.45))] leading-none"}`}>
         {hi ? site.nameHi : site.name}
       </motion.p>
       <div className="absolute inset-x-0 bottom-[164px] top-0 overflow-hidden lg:bottom-0">
-        <Image src={poster} alt="" priority sizes="240vh" className={`absolute left-1/2 top-0 hidden h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-500 lg:block ${ready ? "opacity-0" : ""}`} />
+        <Image src={poster} alt="" priority sizes="240vh" className={`absolute left-[calc(50%+clamp(0px,50vw-73.4vh,30.7vh))] top-0 hidden h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-500 lg:block ${ready ? "opacity-0" : ""}`} />
         <Image src={posterTall} alt="" priority sizes="100vw" className={`absolute left-0 top-0 h-auto w-full transition-opacity duration-500 lg:hidden ${ready ? "opacity-0" : ""}`} />
         <canvas ref={cv} aria-hidden onClick={flip} className={`absolute inset-0 h-full w-full cursor-pointer transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`} />
       </div>
-      <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between lg:justify-end lg:gap-6 lg:pb-12 lg:pl-[clamp(18px,4.5vw,72px)]">
+      <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between lg:justify-end lg:gap-4 lg:pb-7 lg:pl-[clamp(18px,4.5vw,72px)]">
         <div className="px-[18px] pt-[84px] lg:max-w-[min(26vw,430px)] lg:p-0">
-          <h1 className="text-[8vw] lg:text-[clamp(2rem,3vw,3rem)]">{hi ? "एक औरत के हाथों सिला। एक औरत के लिए।" : "Sewn by one woman, for one woman at a time."}</h1>
+          <h1 className="text-[8vw] lg:text-[clamp(1.75rem,3vw,3rem)]">{hi ? "एक औरत के हाथों सिला। एक औरत के लिए।" : "Sewn by one woman, for one woman at a time."}</h1>
           <p className="mt-3 hidden max-w-[36ch] text-lg lg:block">{hi ? "शिल्पा हर ब्लाउज़, सूट और लहंगा ख़ुद सोचती हैं, ख़ुद काटती हैं और ख़ुद सिलती हैं।" : "Shilpa imagines, cuts and stitches every blouse, suit and lehenga herself."}</p>
         </div>
-        <div className="pointer-events-auto relative h-[164px] bg-mist px-[18px] pt-4 lg:h-auto lg:w-[290px] lg:bg-transparent lg:p-0">
+        <div className="pointer-events-auto relative h-[164px] bg-mist px-[18px] pt-4 lg:h-auto lg:w-[330px] lg:bg-transparent lg:p-0">
           <span aria-hidden className="seam absolute inset-x-0 top-0 text-[var(--color-genda)] lg:hidden" />
           <button
             type="button"
@@ -197,7 +197,7 @@ export function SewHero() {
             onContextMenu={(e) => e.preventDefault()}
             onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(e.timeStamp); } }}
             onClick={(e) => { if (e.detail === 0 && !downAt.current) flip(); }}
-            className="relative block h-[66px] w-full touch-pan-y select-none [perspective:500px] lg:h-[84px]"
+            className="relative block h-[66px] w-full touch-pan-y select-none [perspective:500px] lg:h-[70px]"
           >
             <span aria-hidden className="absolute inset-x-2 -bottom-1 h-4 rounded-full bg-jamun/35 blur-[6px]" />
             <span className="absolute inset-0 grid origin-bottom place-items-center rounded-[18px] bg-jamun transition-transform duration-200" style={{ transform: on ? "rotateX(26deg) translateY(3px)" : "rotateX(8deg)" }}>
@@ -208,9 +208,9 @@ export function SewHero() {
               </span>
             </span>
           </button>
-          <div className="mt-2 flex items-center gap-3 lg:mt-4 lg:block">
+          <div className="mt-2 flex items-center gap-3 lg:mt-3 lg:flex">
             <Spools value={thread} onChange={setThread} />
-            <p className="absolute -top-12 right-[14px] rounded-full bg-lilac px-3 py-0.5 text-lg lg:bg-transparent lg:p-0 font-semibold tabular-nums lg:static lg:mt-1 lg:text-base">
+            <p className="absolute -top-12 right-[14px] rounded-full bg-lilac px-3 py-0.5 text-lg lg:bg-transparent lg:p-0 font-semibold tabular-nums lg:static lg:whitespace-nowrap lg:text-base">
               {n >= 30 && !on ? <Link href={href(lang, "/custom")} className="link">{hi ? "अब अपना डिज़ाइन करें" : "Now design your own"}</Link> : n === 0 ? (hi ? "धागा चुनिए" : "Pick a thread") : hi ? `${n} टाँके` : `${n} stitches`}
             </p>
           </div>
