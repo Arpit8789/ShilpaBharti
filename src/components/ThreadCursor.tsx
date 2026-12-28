@@ -6,17 +6,22 @@ export function ThreadCursor() {
   useEffect(() => {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (calm) return;
-    const cross = (e: PointerEvent) => {
+    const looks = [["var(--thread)", "#ff5d17"], ["#ff3d8b", "#ffd23f"], ["#fff4dd", "#c8102e"], ["#17c3c6", "#ffb21f"]];
+    let turn = 0;
+    const bloom = (e: MouseEvent) => {
+      if (!e.detail || (e.target as Element).closest?.("input,textarea,select,label")) return;
+      const [petal, heart] = looks[turn++ % looks.length];
       const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      s.setAttribute("viewBox", "0 0 34 34");
-      s.setAttribute("class", "cross");
+      s.setAttribute("viewBox", "-40 -40 80 80");
+      s.setAttribute("class", "bloom");
       s.style.left = `${e.clientX}px`;
       s.style.top = `${e.clientY}px`;
-      s.innerHTML = '<path d="M6 6l22 22M28 6L6 28" stroke="#24081f" stroke-width="8" stroke-linecap="round"/><path d="M6 6l22 22M28 6L6 28" stroke="var(--thread)" stroke-width="4.500" stroke-linecap="round"/>';
+      const petals = Array.from({ length: 7 }, (_, i) => `<g transform="rotate(${(i * 360) / 7})"><path class="petal" style="animation-delay:${i * 38}ms" d="M0-5C-11-14-9-29 0-31 9-29 11-14 0-5Z" fill="${petal}" stroke="#24081f" stroke-width="1.6"/><path class="petal" style="animation-delay:${i * 38 + 90}ms" d="M0-10V-23" stroke="#24081f" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="3 2.500"/></g>`).join("");
+      s.innerHTML = `${petals}<circle r="6.500" fill="${heart}" stroke="#24081f" stroke-width="1.6"/>`;
       document.body.append(s);
-      s.addEventListener("animationend", () => s.remove());
+      s.addEventListener("animationend", (a) => { if (a.target === s) s.remove(); });
     };
-    addEventListener("pointerdown", cross);
+    addEventListener("click", bloom);
 
     const c = ref.current!;
     const g = c.getContext("2d")!;
@@ -100,7 +105,7 @@ export function ThreadCursor() {
     }
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener("pointerdown", cross);
+      removeEventListener("click", bloom);
       removeEventListener("resize", size);
       removeEventListener("pointermove", move);
     };

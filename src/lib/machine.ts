@@ -422,12 +422,12 @@ export function createMachine(canvas: HTMLCanvasElement, opts: { text: string; t
     pts[6].set(0, 0.62 + ny, 0.13);
     segs.forEach((m, i) => link(m, pts[i], pts[i + 1]));
     cam.lerp(ptr, 0.05);
-    const tall = camera.aspect < 0.9;
+    const tall = camera.aspect < 0.95;
     const mid = camera.aspect < 1.35;
-    const dist = tall ? 22 : mid ? 19 : 15.6;
+    const dist = tall ? 8.05 / (0.48 * camera.aspect) : mid ? 19 : 15.6;
     const az = -0.42 + cam.x * 0.26;
-    look.set(tall ? 1.3 : mid ? 1.6 : 0.1, tall ? 2.05 : 1.42, 0.2);
-    camera.position.set(look.x + Math.sin(az) * dist, (tall ? 6 : 4.6) - cam.y * 1.1, Math.cos(az) * dist);
+    look.set(tall ? 1.95 : mid ? 0.45 : 0.1, tall ? 4.75 - 8.05 / camera.aspect / 2 + 8.05 * 0.5 : 1.42, 0.2);
+    camera.position.set(look.x + Math.sin(az) * dist, (tall ? look.y + 3.6 : 4.6) - cam.y * 1.1, Math.cos(az) * dist);
     camera.lookAt(look);
     renderer.render(scene, camera);
   };

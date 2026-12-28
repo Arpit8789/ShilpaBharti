@@ -22,12 +22,12 @@ export function ProcessCloth({ short = false }: { short?: boolean }) {
         <li key={s.icon} className="sticky top-0" style={{ zIndex: i, color: s.ink === "light" ? "#ece4fb" : "#24081f" }}>
           <div style={{ backgroundColor: s.color }} className={`relative flex items-center ${short ? "min-h-[62vh]" : "min-h-[78vh]"}`}>
             <span aria-hidden className="absolute inset-x-0 -top-[19px] h-5" style={{ background: `radial-gradient(circle at 50% 100%, ${s.color} 19px, transparent 20px) 50% 0 / 40px 20px repeat-x` }} />
-            <div className="grid w-full items-center gap-6 py-14 gutter md:grid-cols-[1.4fr_1fr]">
+            <div className="grid w-full items-center gap-6 py-14 gutter md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <div>
                 <h3 className="h-big">{t(s.title)}</h3>
                 <p className="mt-5 max-w-[40ch] text-xl md:text-2xl">{t(s.body)}</p>
               </div>
-              <svg viewBox="0 0 200 200" className="mx-auto h-[26vh] md:h-[46vh]" aria-hidden>
+              <svg viewBox="0 0 200 200" className="mx-auto h-[26vh] w-full max-w-[440px] md:h-[46vh]" aria-hidden>
                 {icons[s.icon].map((d, k) => (
                   <motion.path key={k} d={d} {...P} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 1.3, delay: k * 0.3, ease: "easeInOut" }} />
                 ))}

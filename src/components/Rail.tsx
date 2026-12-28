@@ -143,7 +143,7 @@ export function Rail() {
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); }}
         onPointerDown={(e) => { const s = st.current; s.drag = true; s.px = e.clientX; s.moved = 0; s.goal = null; s.v = 0; }}
         onDragStart={(e) => e.preventDefault()}
-        className="relative mt-6 h-[min(50vh,420px)] md:h-[min(54vh,540px)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="relative mt-6 h-[min(42vh,350px)] md:h-[min(54vh,540px)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         <div aria-hidden className="absolute inset-x-0 top-[6px] z-20 h-[14px] bg-[linear-gradient(#fff,#b9b2c8_45%,#6f667e)] shadow-[0_10px_16px_-6px_rgba(36,8,31,.5)]" />
         {items.map((x, i) => (
@@ -163,7 +163,7 @@ export function Rail() {
               <p className="text-xl">{t(d.meaning)}</p>
             </div>
             <div>
-              <p className="text-lg">{t(d.summary)}</p>
+              <p className="pr-14 text-lg md:pr-0">{t(d.summary)}</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link href={href(lang, `/portfolio/${d.slug}`)} className="btn">{hi ? "पास से देखें" : "Look closer"}</Link>
                 <span data-piece className="contents"><Image src={d.shots[0].src} alt="" width={90} height={60} className="pointer-events-none fixed left-1/2 top-1/3 -z-10 w-40 opacity-0" /><BagButton slug={d.slug} /></span>

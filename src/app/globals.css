@@ -62,8 +62,10 @@
 @keyframes fade { from { opacity: 0; } }
 @keyframes sway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
 .sway { transform-origin: 50% 0; animation: sway 4.6s ease-in-out infinite; }
-@keyframes pop { 0% { transform: translate(-50%, -50%) scale(0) rotate(-40deg); } 45% { transform: translate(-50%, -50%) scale(1.15) rotate(6deg); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 0; } }
-.cross { position: fixed; z-index: 90; width: 34px; height: 34px; pointer-events: none; animation: pop 0.75s ease-out both; }
+.bloom { position: fixed; z-index: 90; width: 76px; height: 76px; margin: -38px 0 0 -38px; pointer-events: none; animation: drift 1.15s ease-in both; }
+.petal { transform-origin: 0 0; animation: petal 0.42s var(--ease-silk) both; }
+@keyframes petal { from { transform: scale(0) rotate(-50deg); } }
+@keyframes drift { 0%, 45% { transform: none; opacity: 1; } 100% { transform: translateY(70px) rotate(75deg) scale(0.6); opacity: 0; } }
 @keyframes dots { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
