@@ -22,7 +22,7 @@ export default async function Home({ params }: LangParams) {
       <SewHero />
       <Rail />
       <Anatomy />
-      <section className="bg-[#f7a8bd] py-24 gutter lg:py-16"><BlouseStudio /></section>
+      <section className="bg-[#f7a8bd] py-16 gutter lg:py-16"><BlouseStudio /></section>
       <section className="relative overflow-hidden bg-[#c8102e] text-white">
         <SeamDraw flip className="absolute inset-x-0 top-6 h-28 w-full" />
         <div className="grid md:grid-cols-[1.2fr_1fr]">

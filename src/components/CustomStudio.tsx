@@ -51,7 +51,7 @@ export function CustomStudio() {
 
   return (
     <>
-      <section className="bg-[#f7a8bd] pb-20 pt-28 gutter lg:pb-16 lg:pt-24"><BlouseStudio onChange={onSpec} head="h1" /></section>
+      <section className="bg-[#f7a8bd] pb-12 pt-24 gutter lg:pb-16 lg:pt-24"><BlouseStudio onChange={onSpec} head="h1" /></section>
       <section className="bg-neem py-20 text-mist gutter">
         <h2 className="h-big max-w-[16ch]">{hi ? "अब थोड़ा और बताइए" : "Now tell her a little more"}</h2>
         <p className="mt-3 max-w-[52ch] text-lg">{hi ? "जो पता हो वही भरिए। सब कुछ आपके WhatsApp संदेश में जाता है, इस वेबसाइट पर कुछ सेव नहीं होता।" : "Fill in only what you know. It all goes into your WhatsApp message, and nothing is saved on this website."}</p>

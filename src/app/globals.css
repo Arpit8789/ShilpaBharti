@@ -57,6 +57,8 @@
 .range::-webkit-slider-thumb { appearance: none; width: 30px; height: 38px; margin-top: -8px; border-radius: 7px; background: #24081f; border: 3px solid var(--thread); }
 .range::-moz-range-thumb { width: 26px; height: 34px; border-radius: 7px; background: #24081f; border: 3px solid var(--thread); }
 
+@media (max-width: 1023px) { [data-bench] #jhola-button { opacity: 0; visibility: hidden; transform: translateY(20px); } }
+
 .rail-img { transform-origin: 50% 0; will-change: transform; }
 .lang-fade { animation: fade 0.5s ease both; }
 @keyframes fade { from { opacity: 0; } }
